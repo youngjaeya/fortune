@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영재가 올해 마지막 운세 봐 드립니다!✧•̀.̫•́✧</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Jua&display=swap');
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
+background:linear-gradient(160deg,#dcecff,#fff 55%,#ffe6f0);font-family:'Jua',sans-serif;color:#33405c;text-align:center;word-break:keep-all}
+main{width:100%;max-width:360px;background:#fff;border-radius:28px;padding:36px 22px;box-shadow:0 14px 40px #7d9ad033}
+h1{font-size:25px;margin:12px 0}
+.big{font-size:56px}
+button{font:inherit;font-size:17px;border:0;border-radius:99px;padding:15px 28px;margin-top:20px;background:#5f8fe8;color:#fff;cursor:pointer}
+dl{margin:20px 0 0}
+dt{font-size:13px;color:#7c8bab;margin-top:16px}
+dd{margin:6px 0 0;font-size:18px;background:#f2f6ff;border-radius:16px;padding:13px}
+small{display:block;margin-top:22px;font-size:11px;color:#9aa5bd}
+[hidden]{display:none}
+.pop{animation:pop .5s ease}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+</style>
+</head>
+<body>
+<main>
+  <section id="start">
+    <div class="big">🔮</div>
+    <h1>영재가 올해 마지막<br>운세 봐 드립니다!<br>✧•̀.̫•́✧</h1>
+    <p>두근두근… 당신의 12월 운세는?</p>
+    <button id="go">운세 보기</button>
+  </section>
+  <section id="load" hidden><div class="big">💫</div><h1>운세 보는 중…</h1></section>
+  <section id="result" hidden aria-live="polite">
+    <div class="big">🌙</div>
+    <h1>12월 운세</h1>
+    <dl><dt>행운의 아이템</dt><dd id="item"></dd><dt>행운의 장소</dt><dd id="place"></dd><dt>행운의 색</dt><dd id="color"></dd><dt>행운 팁</dt><dd id="tip"></dd><dt>행운 한마디</dt><dd id="word"></dd><dt>총평</dt><dd id="total"></dd></dl>
+    <button id="again">다시 뽑기</button>
+  </section>
+  <small>비공식 팬 제작 페이지 · 재미로만 봐주세요</small>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const data={
+item:['기츄니','수박','영재의 사진','투어스 노래가 나오는 핸드폰','뽀송한 수건','시래기국','안약'],
+place:['영재를 사랑하는 여자들이 있는 모든 곳'],
+tip:['볼찌빵 하기','영재 영상 보기','영재 노래 듣기','투어스 노래 듣기','기니피그로 영재 모에화 하기','영재를 사랑한다고 말하기'],
+word:['오늘도 수고했어','하던 대로 하면 돼','생각보다 잘 풀릴 거야','밥 잘 챙겨 먹어','무리하지 마','너 지금 잘하고 있어','좋은 일 생길 거야','걱정은 조금만 해','오늘은 일찍 자','올해도 고생 많았어'],
+total:['꾸이찌 꾸이찌','좋은 한 해를 만들었다 앞으로도 지금처럼 영재를 사랑하자','내년에도 영재 좋아하실 듯?','내년 티켓팅 다 성공할 듯','다음 공방에서 영재랑 아이컨택할 듯','영재가 위버스 댓글 읽어줄 듯','올 한 해도 영재 사랑하느라 고생했어요!']
+};
+const last={};
+function pick(k){const l=data[k];let v;do{v=l[Math.random()*l.length|0]}while(l.length>1&&v===last[k]);return last[k]=v}
+function color(){
+const hex='#'+(Math.random()*16777216|0).toString(16).padStart(6,'0').toUpperCase();
+const c=document.createElement('span');
+c.style.cssText='display:inline-block;width:22px;height:22px;border-radius:50%;border:1px solid #0003;vertical-align:middle;margin-right:8px;background:'+hex;
+$('color').replaceChildren(c,hex)}
+function roll(){for(const k in data)$(k).textContent=pick(k);color()}
+function show(id){['start','load','result'].forEach(s=>{$(s).hidden=s!==id});$(id).className='pop';scrollTo(0,0)}
+function go(){show('load');setTimeout(()=>{roll();show('result')},1200)}
+$('go').onclick=go;
+$('again').onclick=go;
+</script>
+</body>
+</html>
